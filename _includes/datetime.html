@@ -10,6 +10,8 @@
   {% if include.class %}
     class="{{ include.class }}"
   {% endif %}
+  datetime="{{ include.date | date_to_xmlschema }}"
+  {% comment %}Chirpy 7.6.0's bundled Day.js formatter still reads data-ts.{% endcomment %}
   data-ts="{{ include.date | date: '%s' }}"
   data-df="{{ df_dayjs }}"
   {% if include.tooltip %}
