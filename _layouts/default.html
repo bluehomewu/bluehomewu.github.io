@@ -36,14 +36,10 @@ layout: compress
           <!-- panel -->
           <aside aria-label="Panel" id="panel-wrapper" class="col-xl-3 ps-2 text-muted">
             <div class="access">
-              {% if page.layout == 'home' %}
-                {% if paginator.page == 1 %}
-                  {% include_cached featured-reviews.html lang=lang %}
-                {% endif %}
-                {% include_cached latest-posts.html lang=lang %}
-              {% else %}
-                {% include_cached update-list.html lang=lang %}
+              {% if page.layout == 'home' and paginator.page == 1 %}
+                {% include_cached featured-reviews.html lang=lang %}
               {% endif %}
+              {% include_cached latest-posts.html lang=lang %}
               {% include_cached trending-tags.html lang=lang %}
             </div>
 
