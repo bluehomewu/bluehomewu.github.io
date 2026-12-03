@@ -3,20 +3,51 @@ layout: page
 # All the Tags of posts.
 ---
 
-<div id="tags" class="d-flex flex-wrap mx-xl-2">
-  {% assign tags = '' | split: '' %}
-  {% for t in site.tags %}
-    {% assign tags = tags | push: t[0] %}
-  {% endfor %}
+{% assign tags = '' | split: '' %}
+{% for entry in site.tags %}
+  {% assign tags = tags | push: entry[0] %}
+{% endfor %}
+{% assign sorted_tags = tags | sort_natural %}
 
-  {% assign sorted_tags = tags | sort_natural %}
+<section id="tag-observatory" class="tag-observatory" aria-labelledby="tag-map-title">
+  <header class="tag-map-header">
+    <p class="tag-map-kicker">TAG ATLAS</p>
+    <h2 id="tag-map-title">標籤星圖</h2>
+    <p>每顆星都是一個標籤。文章越多，星光越亮；移到星星上可看看哪些標籤曾在同一篇文章出現。</p>
+  </header>
 
-  {% for t in sorted_tags %}
-    <div>
-      <a class="tag" href="{{ t | slugify | url_encode | prepend: '/tags/' | append: '/' | relative_url }}">
-        {{ t -}}
-        <span class="text-muted">{{ site.tags[t].size }}</span>
-      </a>
-    </div>
-  {% endfor %}
-</div>
+  <div class="tag-map-controls" data-tag-controls hidden>
+    <label for="tag-map-search">搜尋標籤</label>
+    <input id="tag-map-search" type="search" placeholder="例如 Android、vivo、NAS" autocomplete="off">
+    <span class="tag-map-count" data-tag-count role="status"></span>
+  </div>
+
+  <div class="tag-map-field" data-tag-field>
+    <svg class="tag-map-connections" aria-hidden="true" focusable="false"></svg>
+    <ul class="tag-map-grid">
+      {% for tag in sorted_tags %}
+        {% assign tagged_posts = site.tags[tag] %}
+        {% assign related_tags = '' | split: '' %}
+        {% for post in tagged_posts %}
+          {% assign related_tags = related_tags | concat: post.tags %}
+        {% endfor %}
+        {% assign related_tags = related_tags | uniq %}
+        {% assign tag_url = tag | slugify | url_encode | prepend: '/tags/' | append: '/' %}
+        <li class="tag-map-cell">
+          <a class="tag-star{% if tagged_posts.size >= 5 %} tag-star-bright{% elsif tagged_posts.size >= 2 %} tag-star-multi{% endif %}"
+            href="{{ tag_url | relative_url }}"
+            data-tag-star="{{ tag | escape }}"
+            data-tag-size="{{ tagged_posts.size }}"
+            data-tag-neighbors="{{ related_tags | jsonify | escape }}">
+            <span class="tag-star-light" aria-hidden="true"></span>
+            <span class="tag-star-name">{{ tag | escape }}</span>
+            <span class="tag-star-count">{{ tagged_posts.size }} 篇</span>
+          </a>
+        </li>
+      {% endfor %}
+    </ul>
+  </div>
+
+  <p class="tag-map-empty" data-tag-empty hidden>沒有符合的標籤。試試其他關鍵字。</p>
+</section>
+<script defer src="{{ '/assets/js/tag-observatory.js' | relative_url }}"></script>
