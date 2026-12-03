@@ -97,18 +97,31 @@
   let drag = null;
   let suppressClick = false;
   let dotOffset = 0;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const frictionTime = 260; // Exponential decay time in milliseconds.
+  const stopSpeed = 0.00006; // Radians per millisecond.
+  let coast = null;
+
+  function rotate(axis, angle) {
+    const sin = Math.sin(angle);
+    const cos = Math.cos(angle);
+    basis = basis.map((vector) => {
+      const tangent = cross(axis, vector);
+      const alongAxis = dot(axis, vector) * (1 - cos);
+      return vector.map((value, i) => value * cos + tangent[i] * sin + axis[i] * alongAxis);
+    });
+  }
 
   // Keep the same direction in the sky under the pointer throughout a drag.
   function turn(from, to) {
     const axis = cross(from, to);
-    const divisor = 1 + dot(from, to);
-    if (divisor < 0.00001) return;
-    basis = basis.map((vector) => {
-      const first = cross(axis, vector);
-      const second = cross(axis, first);
-      return vector.map((value, i) => value + first[i] + second[i] / divisor);
-    });
+    const length = Math.hypot(...axis);
+    if (length < 1e-8) return [0, 0, 0];
+    const unit = axis.map((value) => value / length);
+    const angle = Math.atan2(length, dot(from, to));
+    rotate(unit, angle);
     queueSky();
+    return unit.map((value) => value * angle);
   }
 
   // Stereographic projection looks out at the sky and has no horizon or poles.
@@ -128,12 +141,22 @@
       (event.clientY - box.top - box.height / 2) / scale);
   }
 
-  function drawSky() {
+  function drawSky(now) {
     frame = 0;
     if (!exploring) return;
     const width = field.clientWidth;
     const height = field.clientHeight;
     if (!width || !height) return;
+    if (coast) {
+      const elapsed = Math.max(0, now - coast.time);
+      const decay = Math.exp(-elapsed / frictionTime);
+      // Integrate speed over this frame so travel is independent of refresh rate.
+      rotate(coast.axis, coast.speed * frictionTime * (1 - decay));
+      coast.speed *= decay;
+      coast.time += elapsed;
+      if (coast.speed < stopSpeed) coast = null;
+      else queueSky();
+    }
     const scale = viewScale(width, height);
     const axes = [0, 1, 2].map((i) => basis.map((vector) => vector[i]));
     svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
@@ -225,6 +248,7 @@
 
   function updateView() {
     const query = normalize(input.value);
+    coast = null;
     suppressClick = false;
     exploring = !listMode && !query && pins.length > 0;
     field.classList.toggle('is-exploring', exploring);
@@ -248,13 +272,29 @@
 
   field.addEventListener('pointerdown', (event) => {
     if (!exploring || !event.isPrimary || event.button !== 0) return;
+    coast = null;
     suppressClick = false;
-    drag = { id: event.pointerId, x: event.clientX, y: event.clientY, from: pointerVector(event) };
+    drag = {
+      id: event.pointerId, x: event.clientX, y: event.clientY, from: pointerVector(event),
+      time: event.timeStamp, velocity: [0, 0, 0]
+    };
     event.target.setPointerCapture(event.pointerId);
   });
   field.addEventListener('dragstart', (event) => {
     if (exploring) event.preventDefault();
   });
+
+  function moveDrag(event) {
+    const to = pointerVector(event);
+    const delta = turn(drag.from, to);
+    const elapsed = Math.max(1, event.timeStamp - drag.time);
+    // Average recent angular velocity, giving the last part of the gesture the most weight.
+    const weight = 1 - Math.exp(-elapsed / 32);
+    drag.velocity = drag.velocity.map((speed, i) => speed * (1 - weight) + delta[i] * weight / elapsed);
+    drag.from = to;
+    drag.time = event.timeStamp;
+  }
+
   field.addEventListener('pointermove', (event) => {
     if (!drag || drag.id !== event.pointerId) return;
     if (!suppressClick) {
@@ -265,9 +305,7 @@
       field.focus({ preventScroll: true });
       field.classList.add('is-dragging');
     }
-    const to = pointerVector(event);
-    turn(drag.from, to);
-    drag.from = to;
+    moveDrag(event);
   });
   // Keep a single-finger drag from consuming the next tap as a scroll stop.
   field.addEventListener('touchmove', (event) => {
@@ -278,6 +316,19 @@
 
   function endDrag(event) {
     if (drag?.id !== event.pointerId) return;
+    if (event.type === 'pointerup' && suppressClick && exploring) {
+      const idle = event.timeStamp - drag.time;
+      moveDrag(event);
+      const speed = Math.hypot(...drag.velocity);
+      if (idle < 120 && speed > stopSpeed && !reducedMotion.matches) {
+        coast = {
+          axis: drag.velocity.map((value) => value / speed),
+          speed: Math.min(speed, 0.009),
+          time: performance.now()
+        };
+        queueSky();
+      }
+    }
     drag = null;
     field.classList.remove('is-dragging');
   }
@@ -295,6 +346,7 @@
   const directions = { ArrowLeft: [-0.22, 0], ArrowRight: [0.22, 0], ArrowUp: [0, -0.22], ArrowDown: [0, 0.22] };
   field.addEventListener('keydown', (event) => {
     if (!exploring || !Object.hasOwn(directions, event.key)) return;
+    coast = null;
     event.preventDefault();
     field.focus({ preventScroll: true });
     hovered = null;
@@ -310,6 +362,7 @@
     queueConnections();
   });
   field.addEventListener('focusin', (event) => {
+    coast = null;
     focused = event.target.closest('[data-tag-star]');
     queueConnections();
   });
@@ -318,6 +371,12 @@
     queueConnections();
   });
 
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) coast = null;
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (reducedMotion.matches) coast = null;
+  });
   new ResizeObserver(measure).observe(field);
   document.fonts.ready.then(measure);
   toggle.addEventListener('click', () => {
