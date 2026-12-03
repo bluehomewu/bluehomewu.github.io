@@ -1,76 +1,28 @@
-.tag-observatory {
-  --atlas-text: #eef4ff;
-  --atlas-muted: #b8c8e3;
-  --atlas-star: #a9d4ff;
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: clamp(0.9rem, 3vw, 2rem);
-  border: 1px solid #344568;
-  border-radius: 1.15rem;
-  background:
-    radial-gradient(ellipse at 83% 8%, #3d2866 0%, transparent 32%),
-    radial-gradient(ellipse at 17% 30%, #153c64 0%, transparent 42%),
-    linear-gradient(152deg, #121831, #070e1e 72%, #132445);
-  color: var(--atlas-text);
+// Let the ambient light extend behind the page header and sidebar content.
+#main-wrapper:has(.tag-map-field.is-exploring) {
+  background-image:
+    radial-gradient(ellipse at 19% 48%, rgb(103 152 218 / 9%), transparent 57%),
+    radial-gradient(ellipse at 61% 34%, rgb(152 131 207 / 8%), transparent 45%),
+    radial-gradient(ellipse at 71% 72%, rgb(98 180 174 / 7%), transparent 49%);
 
-  &::before {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    background:
-      radial-gradient(1px 1px at 20% 30%, #e2edff 95%, transparent),
-      radial-gradient(1px 1px at 75% 78%, #9cb6ec 95%, transparent),
-      radial-gradient(1.5px 1.5px at 57% 50%, #e5dcff 95%, transparent);
-    background-size: 96px 89px, 71px 113px, 169px 151px;
-    opacity: 0.38;
-    content: '';
-    pointer-events: none;
+  footer {
+    background: transparent;
   }
+}
+
+.tag-observatory {
+  --sky-ink: var(--heading-color);
+  --sky-muted: var(--label-color);
+  --sky-star: var(--link-color);
 
   [hidden] {
     display: none !important;
   }
 
-  .tag-map-header {
-    position: relative;
-    padding: 0.75rem 0 0.9rem;
-
-    &::after {
-      position: absolute;
-      z-index: -1;
-      top: -3rem;
-      right: -1.5rem;
-      width: min(42%, 13rem);
-      height: 10rem;
-      border: 1px solid rgb(188 184 255 / 22%);
-      border-radius: 50%;
-      box-shadow: 0 0 0 1.15rem rgb(188 184 255 / 7%), 0 0 0 2.35rem rgb(188 184 255 / 5%);
-      transform: rotate(-25deg);
-      content: '';
-      pointer-events: none;
-    }
-  }
-
-  .tag-map-kicker {
-    margin: 0 0 0.4rem;
-    color: #c3b9ff;
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.22em;
-  }
-
-  #tag-map-title {
-    margin: 0 0 0.55rem;
-    color: var(--atlas-text);
-    font-size: clamp(1.55rem, 3vw, 2.45rem);
-    letter-spacing: 0.07em;
-  }
-
-  .tag-map-header p:last-child {
-    max-width: 33rem;
-    margin: 0;
-    color: var(--atlas-muted);
+  #tag-map-hint,
+  .tag-map-empty {
+    margin: 0 0 0.75rem;
+    color: var(--sky-muted);
     font-size: 0.9rem;
   }
 
@@ -78,45 +30,61 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 0.45rem 0.75rem;
-    padding: 0.75rem 0;
-    color: var(--atlas-text);
+    gap: 0.5rem 0.8rem;
+    margin-bottom: 0.75rem;
+    color: var(--sky-muted);
     font-size: 0.85rem;
 
     input {
-      min-width: min(12rem, 100%);
-      flex: 1 1 12rem;
-      padding: 0.45rem 0.7rem;
-      border: 1px solid #597296;
-      border-radius: 0.55rem;
-      background: #0d1932;
-      color: var(--atlas-text);
+      min-width: 0;
+      width: 11rem;
+      flex: 0 1 14rem;
+      padding: 0.35rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--input-focus-border-color);
+      border-radius: 0;
+      background: transparent;
+      color: var(--sky-ink);
 
       &::placeholder {
-        color: #a8bad7;
-      }
-
-      &:focus-visible {
-        outline: 2px solid #a9d4ff;
-        outline-offset: 2px;
+        color: var(--text-muted-color);
       }
     }
   }
 
-  .tag-map-count {
-    color: var(--atlas-muted);
+  .tag-map-toggle {
+    padding: 0.25rem 0.15rem;
+    border: 0;
+    background: transparent;
+    color: var(--link-color);
+    text-decoration: underline;
+    text-underline-offset: 0.24em;
+
+    &[aria-pressed='true'] {
+      font-weight: 700;
+    }
+
+    &:disabled {
+      color: var(--sky-muted);
+      text-decoration: none;
+    }
+  }
+
+  .tag-map-count,
+  .tag-star-count {
+    color: var(--sky-muted);
     font-variant-numeric: tabular-nums;
   }
 
-  .tag-map-field {
+  .tag-map-field,
+  .tag-map-grid {
     position: relative;
   }
 
   .tag-map-grid {
-    position: relative;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 7.1rem), 1fr));
-    gap: 0.25rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    gap: 0.4rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -127,82 +95,169 @@
     inset: 0;
     width: 100%;
     height: 100%;
+    fill: none;
     pointer-events: none;
+  }
 
-    line {
-      stroke: #afd5ff;
-      stroke-width: 1px;
-      stroke-dasharray: 3 4;
-      opacity: 0.66;
-    }
+  .tag-map-links line {
+    stroke: var(--sky-star);
+    stroke-width: 1.1px;
+    stroke-dasharray: 3 4;
+    opacity: 0.7;
+  }
+
+  .tag-map-scenery {
+    display: none;
+    stroke: var(--sky-star);
+    stroke-linecap: round;
+  }
+
+  .tag-map-dust {
+    opacity: 0.28;
+    stroke-width: 1.7px;
+  }
+
+  .tag-map-sparks {
+    opacity: 0.48;
+    stroke-width: 1.1px;
+  }
+
+  .tag-map-constellations {
+    opacity: 0.21;
+    stroke-width: 0.9px;
   }
 
   a.tag-star {
     display: flex;
-    min-height: 5rem;
-    flex-direction: column;
+    min-height: 2.75rem;
+    flex-wrap: wrap;
     align-items: center;
-    justify-content: center;
-    padding: 0.45rem 0.3rem;
-    border: 1px solid transparent;
-    border-radius: 0.75rem;
-    color: var(--atlas-text);
-    text-align: center;
+    justify-content: flex-start;
+    gap: 0.2rem 0.4rem;
+    padding: 0.35rem;
+    border: 0;
+    color: var(--sky-ink);
+    line-height: 1.2;
     text-decoration: none;
 
-    &:hover,
-    &:focus-visible,
-    &.is-origin {
-      border-color: #8eb8e8;
-      background-color: rgb(30 48 83 / 90%);
-      color: #fff;
+    &:hover .tag-star-name,
+    &:focus-visible .tag-star-name,
+    &.is-origin .tag-star-name {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 0.22em;
     }
 
-    &:focus-visible {
-      outline: 2px solid #c0a9ff;
-      outline-offset: 1px;
+    &.is-connected .tag-star-light {
+      filter: drop-shadow(0 0 4px var(--sky-star));
     }
-
-    &.is-connected {
-      border-color: rgb(142 184 232 / 62%);
-      background-color: rgb(30 48 83 / 65%);
-    }
-  }
-
-  .tag-star-light {
-    width: 0.52rem;
-    height: 0.52rem;
-    margin-bottom: 0.4rem;
-    border-radius: 50%;
-    background: var(--atlas-star);
-    box-shadow: 0 0 0.6rem 0.08rem rgb(169 212 255 / 68%);
-  }
-
-  .tag-star-multi .tag-star-light {
-    background: #c6b3ff;
-    box-shadow: 0 0 0.72rem 0.12rem rgb(198 179 255 / 74%);
-  }
-
-  .tag-star-bright .tag-star-light {
-    background: #fff2cb;
-    box-shadow: 0 0 0.85rem 0.18rem rgb(255 222 147 / 80%);
   }
 
   .tag-star-name {
-    font-size: 0.82rem;
-    font-weight: 650;
-    line-height: 1.15;
+    font-size: 0.9rem;
     overflow-wrap: anywhere;
   }
 
   .tag-star-count {
-    margin-top: 0.18rem;
-    color: var(--atlas-muted);
-    font-size: 0.71rem;
+    font-size: 0.72rem;
   }
 
-  .tag-map-empty {
-    margin: 0.75rem 0 0;
-    color: var(--atlas-muted);
+  .tag-star-light {
+    width: 0.4rem;
+    height: 0.4rem;
+    flex: none;
+    border-radius: 50%;
+    background: var(--sky-star);
+  }
+
+  .tag-star-multi {
+    --sky-star: color-mix(in srgb, var(--link-color) 50%, #9c71bc);
+
+    .tag-star-name {
+      font-size: 1.04rem;
+      font-weight: 600;
+    }
+  }
+
+  .tag-star-bright {
+    --sky-star: color-mix(in srgb, var(--link-color) 24%, #c89b50);
+
+    .tag-star-name {
+      font-size: clamp(1.15rem, 2vw, 1.5rem);
+      font-weight: 650;
+    }
+
+    .tag-star-light {
+      width: 0.92rem;
+      height: 0.92rem;
+      clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+    }
+  }
+
+  .is-exploring {
+    height: clamp(21rem, 64vh, 45rem);
+    height: clamp(21rem, 64svh, 45rem);
+    overflow: clip;
+    cursor: grab;
+    touch-action: pinch-zoom;
+    user-select: none;
+
+    &:focus-visible {
+      outline: 1px dashed var(--link-color);
+      outline-offset: 2px;
+    }
+
+    .tag-map-scenery {
+      display: inline;
+    }
+
+    .tag-map-connections {
+      mask-image:
+        linear-gradient(to right, transparent, black 5%, black 95%, transparent),
+        linear-gradient(to bottom, transparent, black 5%, black 95%, transparent);
+      mask-composite: intersect;
+    }
+
+    .tag-map-grid {
+      position: absolute;
+      inset: 0;
+      display: block;
+    }
+
+    .tag-map-cell {
+      position: absolute;
+      width: max-content;
+      max-width: 100%;
+      transform: translate(-50%, -0.6rem);
+      opacity: var(--star-opacity, 1);
+
+      &:focus-within {
+        opacity: 1;
+      }
+    }
+
+    .is-obscured {
+      visibility: hidden;
+    }
+
+    a.tag-star {
+      position: relative;
+      justify-content: center;
+      padding: 1.25rem 0.25rem 0.3rem;
+      text-align: center;
+      text-shadow: 0 0 4px var(--main-bg);
+    }
+
+    .tag-star-light {
+      position: absolute;
+      top: 0.6rem;
+      left: 50%;
+      transform: translate(-50%, -50%);
+    }
+
+    &.is-dragging,
+    &.is-dragging a {
+      cursor: grabbing;
+    }
   }
 }

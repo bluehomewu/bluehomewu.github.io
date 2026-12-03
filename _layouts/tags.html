@@ -9,21 +9,25 @@ layout: page
 {% endfor %}
 {% assign sorted_tags = tags | sort_natural %}
 
-<section id="tag-observatory" class="tag-observatory" aria-labelledby="tag-map-title">
-  <header class="tag-map-header">
-    <p class="tag-map-kicker">TAG ATLAS</p>
-    <h2 id="tag-map-title">標籤星圖</h2>
-    <p>每顆星都是一個標籤。文章越多，星光越亮；移到星星上可看看哪些標籤曾在同一篇文章出現。</p>
-  </header>
+<section id="tag-observatory" class="tag-observatory" aria-label="標籤星空">
+  <p id="tag-map-hint">點選標籤，閱讀相關文章。</p>
 
   <div class="tag-map-controls" data-tag-controls hidden>
     <label for="tag-map-search">搜尋標籤</label>
     <input id="tag-map-search" type="search" placeholder="例如 Android、vivo、NAS" autocomplete="off">
     <span class="tag-map-count" data-tag-count role="status"></span>
+    <button class="tag-map-toggle" type="button" aria-controls="tag-map-field" aria-pressed="false">清單模式</button>
   </div>
 
-  <div class="tag-map-field" data-tag-field>
-    <svg class="tag-map-connections" aria-hidden="true" focusable="false"></svg>
+  <div id="tag-map-field" class="tag-map-field" role="group" aria-label="探索標籤" aria-describedby="tag-map-hint">
+    <svg class="tag-map-connections" aria-hidden="true" focusable="false">
+      <g class="tag-map-scenery">
+        <path class="tag-map-dust"></path>
+        <path class="tag-map-sparks"></path>
+        <path class="tag-map-constellations"></path>
+      </g>
+      <g class="tag-map-links"></g>
+    </svg>
     <ul class="tag-map-grid">
       {% for tag in sorted_tags %}
         {% assign tagged_posts = site.tags[tag] %}
