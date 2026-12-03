@@ -29,7 +29,13 @@
       {% for tab in site.tabs %}
         {% comment %} Show the NewsRoom tab only once there is a press release to list {% endcomment %}
         {% if tab.url == '/newsroom/' and site.newsroom.size == 0 %}{% continue %}{% endif %}
-        <li class="nav-item{% if tab.url == page.url %}{{ " active" }}{% endif %}">
+        {% assign tab_active = false %}
+        {% if tab.url == page.url %}
+          {% assign tab_active = true %}
+        {% elsif tab.url == '/newsroom/' and page.layout == 'newsroom' %}
+          {% assign tab_active = true %}
+        {% endif %}
+        <li class="nav-item{% if tab_active %} active{% endif %}">
           <a href="{{ tab.url | relative_url }}" class="nav-link">
             <i class="fa-fw {{ tab.icon }}"></i>
             {% capture tab_name %}{{ tab.url | split: '/' }}{% endcapture %}

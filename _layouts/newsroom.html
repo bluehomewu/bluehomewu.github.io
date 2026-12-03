@@ -5,12 +5,34 @@ layout: page
 
 {% include lang.html %}
 
-{% assign releases = site.newsroom | sort: 'date' | reverse %}
+{% assign listing = page.newsroom_listing %}
 
+{% unless page.collection == 'tabs' %}
+  <h1 class="dynamic-title">{{ page.title | escape }}</h1>
+{% endunless %}
 <p class="text-muted mb-4">廠商提供的新聞稿與產品資訊。我自己的評測與心得文章請見<a href="{{ '/' | relative_url }}">首頁</a>。</p>
 
+{% if listing.brands.size > 0 %}
+  <nav class="newsroom-controls d-flex flex-wrap mb-3" aria-label="依廠商篩選">
+    <a href="{{ '/newsroom/' | relative_url }}"
+      class="btn btn-sm {% if listing.brand %}btn-outline-secondary{% else %}btn-primary{% endif %}"
+      {% unless listing.brand %}aria-current="true"{% endunless %}>全部</a>
+    {% for brand in listing.brands %}
+      <a href="{{ brand.path | relative_url }}"
+        class="btn btn-sm {% if listing.brand.key == brand.key %}btn-primary{% else %}btn-outline-secondary{% endif %}"
+        {% if listing.brand.key == brand.key %}aria-current="true"{% endif %}>
+        {{ brand.name | escape }} <span class="ms-1">({{ brand.count }})</span>
+      </a>
+    {% endfor %}
+  </nav>
+{% endif %}
+
+{% if listing.total > 0 %}
+  <p class="small text-muted mb-3">共 {{ listing.total }} 篇新聞稿</p>
+{% endif %}
+
 <div id="post-list" class="flex-grow-1 px-xl-1">
-  {% for post in releases %}
+  {% for post in listing.releases %}
     <article class="card-wrapper card">
       <a href="{{ post.url | relative_url }}" class="post-preview row g-0 flex-md-row-reverse">
         {% assign card_body_col = '12' %}
@@ -24,7 +46,7 @@ layout: page
 
         <div class="col-md-{{ card_body_col }}">
           <div class="card-body d-flex flex-column">
-            <h1 class="card-title my-2 mt-md-0">{{ post.title }}</h1>
+            <h2 class="card-title my-2 mt-md-0">{{ post.title | escape }}</h2>
 
             <div class="card-text content mt-0 mb-3">
               <p>{% include post-summary.html %}</p>
@@ -49,3 +71,19 @@ layout: page
     <p class="text-muted">目前還沒有新聞稿。</p>
   {% endfor %}
 </div>
+
+{% if listing.pages > 1 %}
+  <nav class="newsroom-controls d-flex align-items-center justify-content-between mt-4" aria-label="新聞稿換頁">
+    {% if listing.previous %}
+      <a class="btn btn-sm btn-outline-secondary" href="{{ listing.previous | relative_url }}" rel="prev">上一頁</a>
+    {% else %}
+      <span class="btn btn-sm btn-outline-secondary disabled" aria-disabled="true">上一頁</span>
+    {% endif %}
+    <span class="small text-muted">第 {{ listing.page }} / {{ listing.pages }} 頁</span>
+    {% if listing.next %}
+      <a class="btn btn-sm btn-outline-secondary" href="{{ listing.next | relative_url }}" rel="next">下一頁</a>
+    {% else %}
+      <span class="btn btn-sm btn-outline-secondary disabled" aria-disabled="true">下一頁</span>
+    {% endif %}
+  </nav>
+{% endif %}

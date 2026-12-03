@@ -28,6 +28,8 @@
               <span>{{ page.title }}</span>
             {% endif %}
 
+          {% elsif page.layout == 'newsroom' and forloop.index == 2 %}
+            <span><a href="{{ '/newsroom/' | relative_url }}">NewsRoom</a></span>
           {% elsif page.layout == 'category' or page.layout == 'tag' %}
             <span>
               <a href="{{ item | append: '/' | relative_url }}">
@@ -50,6 +52,8 @@
       {% elsif page.collection == 'tabs' or page.layout == 'page' %}
         {%- capture tab_key -%}{{ page.url | split: '/' }}{%- endcapture -%}
         {{- site.data.locales[include.lang].tabs[tab_key] | default: page.title -}}
+      {% elsif page.layout == 'newsroom' %}
+        NewsRoom
       {% else %}
         {{- site.data.locales[include.lang].layout[page.layout] | default: page.layout | capitalize -}}
       {% endif %}
