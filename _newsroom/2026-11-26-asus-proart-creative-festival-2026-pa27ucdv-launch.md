@@ -44,7 +44,7 @@ _首次在台亮相，同時於即日起正式上市的ProArt Display OLED PA27U
 
 全新 ProArt Display OLED PA27UCDV，不僅配備雙 Thunderbolt™ 4 連接埠，能支援最高 140W 電力傳輸與 MST 多螢幕菊鏈串接，滿足新一代 AI 筆電的高功率供電需求；再加上 HDMI 2.1、DisplayPort 1.4，以及內建的 USB Hub、Auto KVM 功能和 M Model-P3 色彩模式，除適用於市面上包含 Mac 在內等多數裝置，亦可透過單組鍵盤與滑鼠快速切換兩台連接設備，使用更彈性靈活，得心應手。
 
-**ProArt Display OLED PA27UCDV，建議售價： NT$ 29,900**，即日起至 12 月 31 日以前購買 ProArt 全系列產品並完成線上登錄，還有機會將 KODAK 拍立得口袋相機(價值 NT$ 5,990)、0 元購機優惠(最高享回饋金 NT$ 10,000)與 ProArt 靈感力香氛等超值好禮帶回家；更多詳情及最新消息請密切關注[官方活動網站](https://www.asus.com/tw/events)。
+**ProArt Display OLED PA27UCDV，建議售價： NT$ 29,900**，即日起至 12 月 31 日以前購買 ProArt 全系列產品並完成線上登錄，還有機會將 KODAK 拍立得口袋相機(價值 NT$ 5,990)、0 元購機優惠(最高享回饋金 NT$ 10,000)與 ProArt 靈感力香氛等超值好禮帶回家；更多詳情及最新消息請密切關注[官方活動網站](https://www.asus.com/tw/events/infoM/activity_ProArt_2026SP_giveaway)。
 
 ## 【2026 ProArt 未來創藝節】
 
