@@ -1,82 +1,68 @@
 @use '../abstracts/variables' as v;
 @use '../abstracts/placeholders';
 
-%-category-icon-color {
-  color: gray;
-}
-
-.categories {
-  margin-bottom: 2rem;
+#category-index .categories {
+  margin-bottom: 1rem;
   border-color: var(--categories-border);
+  @extend %rounded;
 
-  &.card,
-  .list-group {
-    @extend %rounded;
+  .category-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.75rem;
+    border-radius: calc(v.$radius-lg - 1px);
+    border-bottom: 0;
+    list-style: none;
+    cursor: pointer;
+
+    &::-webkit-details-marker {
+      display: none;
+    }
+
+    &:hover {
+      background-color: var(--categories-hover-bg);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--link-color);
+      outline-offset: 2px;
+    }
   }
 
-  .card-header {
-    $radius: calc(v.$radius-lg - 1px);
+  .category-summary-label {
+    display: flex;
+    align-items: baseline;
+    gap: 0.55rem;
+  }
 
-    padding: 0.75rem;
-    border-radius: $radius;
-    border-bottom: 0;
-
-    &.hide-border-bottom {
+  &[open] {
+    .category-summary {
       border-bottom-left-radius: 0;
       border-bottom-right-radius: 0;
     }
+
+    .category-chevron {
+      transform: rotate(90deg);
+    }
   }
 
   i {
-    @extend %-category-icon-color;
-
-    font-size: 86%; /* fontawesome icons */
+    color: var(--text-muted-color);
+    font-size: 0.9rem;
   }
 
   .list-group-item {
-    border-left: none;
-    border-right: none;
-    padding-left: 2rem;
+    padding-left: 2.3rem;
 
     &:first-child {
-      border-top-left-radius: 0;
-      border-top-right-radius: 0;
+      border-top: 1px solid var(--categories-border);
     }
 
     &:last-child {
-      border-bottom: 0;
+      border-bottom-left-radius: calc(v.$radius-lg - 1px);
+      border-bottom-right-radius: calc(v.$radius-lg - 1px);
     }
   }
-} /* .categories */
-
-.category-trigger {
-  width: 1.7rem;
-  height: 1.7rem;
-  border-radius: 50%;
-  text-align: center;
-  color: #6c757d !important;
-
-  i {
-    position: relative;
-    height: 0.7rem;
-    width: 1rem;
-    transition: transform 300ms ease;
-  }
-
-  &:hover {
-    i {
-      color: var(--categories-icon-hover-color);
-    }
-  }
-}
-
-/* only works on desktop */
-@media (hover: hover) {
-  .category-trigger:hover {
-    background-color: var(--categories-hover-bg);
-  }
-}
-
-.rotate {
-  transform: rotate(-90deg);
 }
