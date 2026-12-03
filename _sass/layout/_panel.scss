@@ -84,7 +84,9 @@
 }
 
 .featured-reviews-inline {
-  @include bp.xl {
-    display: none;
+  display: none;
+
+  @include bp.between(bp.get(lg), calc(#{bp.get(xl)} - 1px)) {
+    display: block;
   }
 }
