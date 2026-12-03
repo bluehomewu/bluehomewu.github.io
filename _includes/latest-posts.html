@@ -1,0 +1,14 @@
+{% assign latest_posts = site.posts | where_exp: 'post', 'post.hidden != true' %}
+
+{% if latest_posts.size > 0 %}
+  <section id="access-latest">
+    <h2 class="panel-heading">{{ site.data.locales[include.lang].panel.latest_posts | default: 'Latest posts' }}</h2>
+    <ul class="content list-unstyled ps-0 pb-1 ms-1 mt-2">
+      {% for post in latest_posts limit: 5 %}
+        <li class="text-truncate lh-lg">
+          <a href="{{ post.url | relative_url }}">{{ post.title | escape }}</a>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}
