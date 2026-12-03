@@ -58,7 +58,8 @@
 }
 
 #access-lastmod,
-#access-latest {
+#access-latest,
+.featured-reviews {
   a {
     color: inherit;
 
@@ -67,5 +68,24 @@
     }
 
     @extend %no-bottom-border;
+  }
+}
+
+.featured-reviews h2 {
+  font-size: 1rem;
+}
+
+.featured-review-topic {
+  display: inline-block;
+  padding: 0 0.35rem;
+  border: 1px solid var(--tag-border);
+  border-radius: 0.35rem;
+  color: var(--text-muted-color);
+  font-size: 0.75em;
+}
+
+.featured-reviews-inline {
+  @include bp.xl {
+    display: none;
   }
 }

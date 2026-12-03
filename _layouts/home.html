@@ -46,6 +46,10 @@ layout: default
   {% endfor %}
 {% endif %}
 
+{% if paginator.page == 1 %}
+  {% include_cached featured-reviews.html lang=lang class='featured-reviews-inline px-1 mb-4' %}
+{% endif %}
+
 <div id="post-list" class="flex-grow-1 px-xl-1">
   {% for post in posts %}
     <article class="card-wrapper card">

@@ -1,0 +1,23 @@
+{% capture review_links %}
+  {% for review in site.data.featured_reviews %}
+    {% assign review_post = site.posts | where: 'url', review.url | first %}
+    {% if review_post and review_post.hidden != true %}
+      <li class="mb-2">
+        <a href="{{ review_post.url | relative_url }}">
+          <span class="featured-review-topic me-1">{{ review.topic | escape }}</span>
+          {{ review.title | default: review_post.title | escape }}
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+
+{% assign review_links = review_links | strip %}
+{% if review_links != empty %}
+  <section class="featured-reviews {{ include.class }}">
+    <h2 class="panel-heading">{{ site.data.locales[include.lang].panel.featured_reviews | default: 'Featured reviews' }}</h2>
+    <ul class="content list-unstyled ps-0 pb-1 ms-1 mt-2 mb-0">
+      {{ review_links }}
+    </ul>
+  </section>
+{% endif %}
