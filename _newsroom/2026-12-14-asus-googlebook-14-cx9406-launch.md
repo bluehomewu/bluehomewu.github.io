@@ -41,5 +41,6 @@ ASUS Googlebook 14 具完整 I/O 連接埠，可直覺地連接外接螢幕、�
 
 [^1]: Gemini Intelligence 體驗可能因裝置及市場而異。功能更新將持續推出，實際推出時間依各區而定。詳細設定請參閱 [https://support.google.com/googlebook](https://support.google.com/googlebook)。
 [^2]: 相關 AI 功能即將在更新後陸續推出。請查核生成回應內容。需連接網際網路。僅限年滿 18 歲的使用者。生成結果可能因視覺比對情況而異。
+    **編按：** [Google 的魔術指標說明](https://support.google.com/googlebook/answer/18290162?hl=zh-Hant)目前僅列英文、德文、法文及加拿大法文，[Googlebook 上的 Gemini](https://support.google.com/googlebook/answer/18199354?hl=zh-Hant)本身則支援繁體中文。
 [^3]: 「最輕」係指截至本新聞稿發布日，依各品牌公開規格比較已上市 Googlebook 機種之標示重量。實際重量可能因產品配置與製造差異而異。
 [^4]: 實際電池續航力會依使用方式、規格、應用程式及環境等因素而異。18 小時為華碩內部測試結果，測試條件為螢幕亮度 50%、播放本機 FHD 影片，並使用 3.5 公釐耳機插孔。
