@@ -72,14 +72,20 @@ layout: page
   {% endfor %}
 </div>
 
-{% if listing.pages > 1 %}
-  <nav class="newsroom-controls d-flex align-items-center justify-content-between mt-4" aria-label="新聞稿換頁">
+{% if listing.paths.size > 1 %}
+  <nav class="newsroom-controls d-flex flex-wrap align-items-center justify-content-center mt-4" aria-label="新聞稿換頁">
     {% if listing.previous %}
       <a class="btn btn-sm btn-outline-secondary" href="{{ listing.previous | relative_url }}" rel="prev">上一頁</a>
     {% else %}
       <span class="btn btn-sm btn-outline-secondary disabled" aria-disabled="true">上一頁</span>
     {% endif %}
-    <span class="small text-muted">第 {{ listing.page }} / {{ listing.pages }} 頁</span>
+    {% for path in listing.paths %}
+      {% if forloop.index == listing.page %}
+        <span class="btn btn-sm btn-primary" aria-current="page">{{ forloop.index }}</span>
+      {% else %}
+        <a class="btn btn-sm btn-outline-secondary" href="{{ path | relative_url }}" aria-label="第 {{ forloop.index }} 頁">{{ forloop.index }}</a>
+      {% endif %}
+    {% endfor %}
     {% if listing.next %}
       <a class="btn btn-sm btn-outline-secondary" href="{{ listing.next | relative_url }}" rel="next">下一頁</a>
     {% else %}

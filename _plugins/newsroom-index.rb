@@ -47,7 +47,7 @@ module Jekyll
       pages.each_with_index do |articles, i|
         listing = {
           'releases' => articles, 'brands' => brands, 'brand' => brand,
-          'page' => i + 1, 'pages' => pages.size, 'total' => releases.size,
+          'page' => i + 1, 'paths' => paths, 'total' => releases.size,
           'previous' => i.positive? ? paths[i - 1] : nil, 'next' => paths[i + 1]
         }
 
