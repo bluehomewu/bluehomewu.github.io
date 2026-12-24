@@ -15,7 +15,7 @@
 #
 # After a sync:
 #   1. resolve conflicts (git status), review `git diff --cached`
-#   2. check the PWA overrides in assets/js/dist if the script warns about them
+#   2. review any PWA or MathJax overrides flagged by the script
 #   3. bundle update jekyll-theme-chirpy && JEKYLL_ENV=production bundle exec jekyll build
 #   4. git commit
 #
@@ -63,7 +63,7 @@ declare -A RENAMES=(
 )
 
 # Upstream files that this blog overrides elsewhere and must be reviewed by hand
-WATCH=(_javascript/pwa _includes/notification.html assets/js/data/swconf.js)
+WATCH=(_javascript/pwa _includes/notification.html assets/js/data/swconf.js assets/js/data/mathjax.js)
 
 die() {
   echo "error: $*" >&2
@@ -136,7 +136,7 @@ if [[ -n $previous ]]; then
   changed=$(git diff --name-only "$previous" "$tag" -- "${WATCH[@]}" 2>/dev/null || true)
   if [[ -n $changed ]]; then
     echo
-    echo "NOTE: upstream changed files that assets/js/dist/{app,sw}.min.js override; review them:"
+    echo "NOTE: review local PWA or MathJax overrides for these upstream changes:"
     echo "$changed" | sed 's/^/  /'
   fi
 fi
