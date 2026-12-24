@@ -1,6 +1,7 @@
 ---
 # the default layout is 'page'
 icon: fas fa-info-circle
+description: 認識 EdwardWu，了解我參與的 Android Custom ROM 與 Kernel 開發專案、3C 評測、演講經歷及合作方式。
 order: 5
 ---
 

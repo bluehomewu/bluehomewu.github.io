@@ -106,6 +106,8 @@
         {%- if page.collection == 'tabs' -%}
           {%- assign tab_key = page.title | downcase -%}
           {{- site.data.locales[include.lang].tabs[tab_key] -}}
+        {%- elsif page.layout == 'tag' or page.layout == 'category' -%}
+          {{- page.title | strip | escape }} · {{ site.data.locales[include.lang].layout[page.layout] -}}
         {%- else -%}
           {{- page.title -}}
         {%- endif -%}
@@ -114,6 +116,7 @@
     {%- endunless -%}
     {%- if page.layout == 'home' and site.home_title -%}
       {{- site.home_title -}}
+      {%- if paginator.page > 1 %} · 第 {{ paginator.page }} 頁{% endif -%}
     {%- else -%}
       {{- site.title -}}
     {%- endif -%}

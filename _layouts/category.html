@@ -11,6 +11,9 @@ layout: page
     {{ page.title }}
     <span class="lead text-muted ps-2">{{ page.posts | size }}</span>
   </h1>
+  {% if page.topic_guide %}
+    <p class="ps-lg-2">{{ page.topic_guide | escape }}</p>
+  {% endif %}
 
   <ul class="content ps-0">
     {% for post in page.posts %}

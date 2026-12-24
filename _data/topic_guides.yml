@@ -1,0 +1,51 @@
+# Distinguish topics that lead to the same articles. Keys match archive slugs.
+category:
+  amd: 用 Android ROM 編譯工作來看 Ryzen 7 5800X 的表現，並對照 Intel 平台的編譯時間與使用體驗。
+  asustor: 從自組 TrueNAS 換到 Asustor AS6702T v2 後，機架的功耗、維護方式與應用部署有哪些改變？
+  bsp: 依 Qualcomm 硬體平台選擇編譯指南。Snapdragon 8 Gen 1 與 8+ Gen 1 請看 SM84xx，8 Gen 2 請看 SM8550。
+  fnnas: 飛牛 NAS 的硬體與系統評測。家用雙機配置可從 Evo 2 看起，辦公室的多碟位需求可參考 Evo 4 Pro 的實測。
+  fygoos: 飛牛國際版的安裝與管理體驗，涵蓋 Proxmox VE 測試環境、儲存空間設定、授權方案和免費版限制。
+  nothing-tech-產品評測: 依發表時間瀏覽 Nothing 與 CMF 的手機、耳機和穿戴裝置評測，從開箱、日常使用到前後代差異。
+  pve: 用 Proxmox VE 架設 Android 開發主機的配置紀錄，以及修改 BIOS 後找不到網路介面的排查過程。
+  raspberrypi: 在 Windows 上用 WSL2 交叉編譯樹莓派核心，從設定編譯環境到把編譯結果安裝到 Raspberry Pi 4B。
+  windows: Windows 軟體管理筆記。以 Office 2016 Professional Plus 為例，說明如何依安裝版本找到授權管理工具。
+
+tag:
+  uniko-s: UNIKO’s Hardware 贊助的 Ryzen 5 3600XT 和 PRIME X470-PRO 如何搭成一台開發主機？這裡也記錄了後續的 PVE 網路故障排查。
+  firmware: 第一代 ROG Phone 的觸控韌體曾經寫入失敗。修復手記記錄了如何從備份檔比對資料，找出更新時漏掉的 4 KiB。
+  focaltech: 從 FocalTech FT5452 回報的 ECC 錯誤追查觸控異常，定位到第 15 區，並用 Pramboot 驗證擦除結果。
+  rog-phone: 這篇第一代 ROG Phone 維修紀錄分成兩個階段，先讓觸控恢復使用，再移除臨時補丁並重新開機驗證。
+  zs600kl: ZS600KL 是第一代 ROG Phone 的型號。若手機在 Android 9 下失去觸控，可參考這次從系統補丁追到控制器韌體的過程。
+  刷機: 想讓手機跑第三方 ROM 時，原廠的 Vendor 分割區可以怎麼利用？這份教學從解包 MIUI 和提取裝置檔案談起。
+  適配: 用 Prebuilt Vendor 適配 Android 裝置，從同步 LineageOS 原始碼、建立 device tree，到排查啟動時遇到的問題。
+  nas: 依使用情境挑選 NAS 評測，從家中兩台主機如何分工、辦公室的散熱與功耗，到虛擬機上的系統試用。
+  fnos: 想了解 fnOS 的影音功能、應用中心與 Docker 使用體驗，可以搭配飛牛實機評測和國際版 FygoOS 的功能比較閱讀。
+  fnnas: 飛牛裝置與其他平台如何搭配？這裡有 Evo 2 與 Asustor 的雙機分工、Evo 4 Pro 的辦公室實測，以及在 Proxmox VE 試用 FygoOS 的經驗。
+  iqoo: 從 iQOO 手機本身的日常體驗，延伸到配對 vivo 手錶與耳機後的通勤使用情境。
+  iqoo-z11: iQOO Z11 的 9020mAh 電池能撐多久？手機評測涵蓋遊戲發熱與充電，穿戴裝置評測則補上與手錶、耳機搭配的體驗。
+  raspberrypi: 為 Raspberry Pi 4B 的 OV5647 相機模組修改 Linux Kernel，包含套用修補檔、交叉編譯與安裝步驟。
+  vivo-watch-gt-2: 從 vivo Watch GT 2 的錶身外觀與配戴感，到 vivo Watch App 的健康追蹤和與 iQOO Z11 配對的體驗。
+  智慧手錶: 從全天佩戴的角度看智慧手錶，實際體驗涵蓋日常舒適度、健康紀錄、手機整合與充電頻率。
+  真無線耳機: 通勤時如何在降噪與通透模式間切換？實測涵蓋耳機的配戴感、音質與日常使用情境。
+  vivo-buds-pro: vivo Buds Pro 搭配 iQOO Z11 的使用紀錄，從耳機外觀、入耳配戴到通勤時的降噪與聆聽體驗。
+  bsp: Qualcomm BSP 的原始碼與廠商提供的檔案如何組合？各平台筆記分別列出 manifest、專有檔案位置與 HLOS 編譯流程。
+  compile-guide: 開始編譯前先確認晶片型號，再依對應指南同步程式碼。SM8550 篇也整理了實際編譯時遇到的問題。
+  教學: 第一次編譯 Android 系統可以先看 ROM 教學的主機與套件準備，想製作刷機用的 Recovery 則可直接看 Recovery 篇。
+  第三方: Android 社群維護的 ROM 與 Recovery 有哪些選擇？兩份繁體中文指南分別介紹 LineageOS、crDroid 和 TWRP、OrangeFox 等專案。
+  蔡司: 想看 vivo X500 系列的蔡司增距鏡，可從上市記者會的實機展示讀起，再對照 X500 Pro Max 的日常隨手拍。
+  vivo-x500-pro-max: 星空灰 16GB + 512GB 版本的自費開箱，從外觀手感、螢幕與相機，到日常使用時的續航和充電。
+  dimensity: 天璣 9600 Pro 在 vivo X500 Pro Max 上的表現，可從效能測試、螢幕規格與電池實測一起看。
+  originos-7: vivo X500 Pro Max 上的 OriginOS 7 使用紀錄，包含遊戲魔盒、動態效果、快捷操作按鍵與 TapPass。
+  office: 以 Office 2016 Professional Plus 示範 ospp.vbs 的使用方式，先查詢目前的產品授權，再移除指定金鑰。
+  microsoft: Microsoft 產品授權管理筆記，整理 Office 32 位元與 64 位元安裝位置，以及各自適用的操作指令。
+  nokia-g60-5g: Nokia G60 5G（Apollo）移植過程中的硬體驗證紀錄，涵蓋顯示、指紋、音訊、SIM 卡和仍待測試的功能。
+  lineageos: 從原廠 Android 14 到 LineageOS 22.2，再升級到 Android 16。移植手記記錄了核心合併與版本相容性調整。
+  nokia: 從取得 Nokia 原廠核心原始碼開始，追查 G60 5G 開機時的 Qualcomm CrashDump 與只亮背光的顯示問題。
+  custom-rom: 用實際的裝置移植案例了解第三方 ROM 如何與原廠元件配合，特別是私有 ABI、硬體服務與 SELinux 權限。
+  fygoos: FygoOS 和 fnOS 有哪些差異？實測對照了介面語系、應用中心與 Docker，並記錄繁體中文及 LDAP 支援情況。
+  linux: 用 Android 原始碼編譯作為實際負載，觀察不同處理器平台在 Linux 開發環境中的編譯表現。
+  lahaina: lahaina 平台的核心整合紀錄，以 Snapdragon Insiders Phone 為例，追蹤 Qualcomm 模組與 ASUS 原廠改動如何合併。
+  gki: 以 GKI 1.0 和 Kernel 5.4 為起點，從確認核心基線、準備工具鏈到逐步合併裝置所需的模組。
+  sm8350: SM8350 的裝置支援需要哪些原廠檔案？這份筆記包含 DTS、Techpack 與 Qualcomm 核心模組的匯入順序。
+  asustor: AS6702T v2 到手後能做什麼？從 ADM 部署 Docker，使用 Portainer CE 管理容器，再架設 Tailscale、Ollama 與 WebUI。
+  nothing-tech: 想比較 Nothing 不同世代的產品，可以從 Phone 系列的相機與系統體驗，或 Ear 和 Headphone 系列的降噪與配戴感讀起。
