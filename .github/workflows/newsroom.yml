@@ -61,7 +61,7 @@ jobs:
           test -f ".newsroom-inbox-repo/inbox/$ID/email.eml" || { echo "inbox/$ID/email.eml not found in $INBOX_REPO" >&2; exit 1; }
           mkdir -p newsroom-inbox
           cp -r ".newsroom-inbox-repo/inbox/$ID" "newsroom-inbox/$ID"
-          rm -f "newsroom-inbox/$ID/result.json" "newsroom-inbox/$ID/pr_body.md"
+          rm -f "newsroom-inbox/$ID/"{result.json,pr_body.md,review.md,review-source.txt}
 
       - name: Setup Python
         uses: actions/setup-python@v5
@@ -85,15 +85,33 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python .github/newsroom/convert.py newsroom-inbox --github-output "$GITHUB_OUTPUT"
 
-      - name: Push post branch
+      - name: Commit converted post
         if: steps.convert.outputs.status == 'created'
         env:
-          BRANCH: ${{ steps.msg.outputs.branch }}
           TITLE: ${{ steps.convert.outputs.title }}
         run: |
           # only the generated post and images; newsroom-inbox/ is git-ignored and never committed
           git add _newsroom assets/img/newsroom
           git commit -q -m "NewsRoom: Add $TITLE"
+
+      - name: Review post with OpenAI
+        if: steps.convert.outputs.status == 'created'
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: ${{ vars.OPENAI_MODEL }}
+          ID: ${{ steps.msg.outputs.id }}
+        run: python .github/newsroom/review.py "newsroom-inbox/$ID"
+
+      - name: Commit safe fixes and push post branch
+        if: steps.convert.outputs.status == 'created'
+        env:
+          BRANCH: ${{ steps.msg.outputs.branch }}
+          POST: ${{ steps.convert.outputs.post }}
+        run: |
+          if ! git diff --quiet -- "$POST"; then
+            git add -- "$POST"
+            git commit -q -m "NewsRoom: Apply formatting fixes from OpenAI review"
+          fi
           git push -q origin "$BRANCH"
 
       - name: Open pull request
@@ -137,6 +155,19 @@ jobs:
           git add "inbox/$ID/result.json"
           git commit -q -m "Result for $ID: $(python3 -c 'import json,sys;print(json.load(open(sys.argv[1]))["status"])' "inbox/$ID/result.json")" || exit 0
           git pull -q --rebase && git push -q
+
+      - name: Comment review on the same PR
+        if: steps.pr.outputs.url != ''
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_URL: ${{ steps.pr.outputs.url }}
+          ID: ${{ steps.msg.outputs.id }}
+        run: |
+          report="newsroom-inbox/$ID/review.md"
+          if [ -s "$report" ]; then
+            gh pr comment "$PR_URL" --body-file "$report"
+          fi
 
       - name: Setup Ruby
         if: steps.convert.outputs.status == 'created' && env.HAS_PREVIEW_TOKEN == 'true'

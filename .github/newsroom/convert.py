@@ -422,6 +422,26 @@ def check_public(text):
         raise ValueError("文章或 PR 含聯絡資訊或雲端素材網址，請人工確認")
 
 
+def review_source(body):
+    """Keep the press copy only. Drop contact blocks, email headers and links."""
+    lines = []
+    for line in body.splitlines():
+        if re.search(
+            r"媒體聯絡|新聞聯絡|公關聯絡|聯絡人[:：]|media contacts?|press contacts?|^-- $|^(best regards|sincerely)[,，]?",
+            line, re.IGNORECASE,
+        ):
+            break
+        if re.search(
+            r"^(from|sent|to|cc|bcc|subject|寄件者|收件者|副本|主旨)[:：]|素材下載|親愛的媒體|^dear ",
+            line.strip(" >*\t"), re.IGNORECASE,
+        ):
+            continue
+        if redact_contacts(line) != line or any(host in line.lower() for host in CLOUD_HOSTS):
+            continue
+        lines.append(redact(line))
+    return "\n".join(lines)
+
+
 def write_pr_body(inbox, mail, meta, result, path, date, warnings, image_count):
     # no sender address here: the repository and its pull requests are public
     lines = [f"自動轉換自 Email 新聞稿。", "", "| 項目 | 內容 |", "|---|---|"]
@@ -471,6 +491,7 @@ def process(inbox, llm_output=None):
         raise ValueError("新聞稿標題必須為單行")
     check_public(path.read_text(encoding="utf-8"))
     check_public((inbox / "pr_body.md").read_text(encoding="utf-8"))
+    (inbox / "review-source.txt").write_text(review_source(body), encoding="utf-8")
     return {
         "status": "created",
         "title": result["title"],
@@ -511,6 +532,7 @@ def main():
             out.write(f"status={result['status']}\n")
             out.write(f"inbox={inbox.relative_to(ROOT) if inbox.is_absolute() else inbox}\n")
             if result["status"] == "created":
+                out.write(f"post={result['post']}\n")
                 out.write(f"title={result['title']}\n")
                 out.write(f"slug={result['slug']}\n")
 
