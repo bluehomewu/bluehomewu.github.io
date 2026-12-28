@@ -2,7 +2,7 @@
 """
 convert.py — 把 Apps Script 送來的新聞稿 Email 轉成 NewsRoom 文章
 
-輸入（由 Apps Script 提交到 newsroom/<message_id> 分支）:
+輸入（由 Actions 從私人收件匣複製）:
     newsroom-inbox/<message_id>/email.eml   原始信件
     newsroom-inbox/<message_id>/meta.json   來源資訊（source_type 等）
 
@@ -401,17 +401,25 @@ def render(result, mail, images, message_id):
     return path, slug, date, warnings, len(saved)
 
 
-def redact(text):
-    """The PR is public: strip links, email addresses and phone numbers that may come from the email."""
-    text = re.sub(r"https?://\S+", "[連結]", text)
+def redact_contacts(text):
     text = re.sub(r"[\w.+-]+@[\w-]+(\.[\w-]+)+", "[email]", text)
     phone = (
         r"\+?886[\s-]?\(?\d{1,2}\)?[\s-]?\d{3,4}[\s-]?\d{3,4}(#\d+)?"  # +886 2 2894 3447
         r"|\(0\d{1,2}\)\s?\d{3,4}-?\d{4}(#\d+)?"  # (02) 2894-3447#27156
-        r"|(?<!\d)09\d{2}-?\d{3}-?\d{3}(?!\d)"  # 0965-517-156
-        r"|(?<!\d)0\d{1,2}-\d{7,8}(?!\d)"  # 02-28943447
+        r"|(?<!\d)09\d{2}[ -]?\d{3}[ -]?\d{3}(?!\d)"  # 0965-517-156
+        r"|(?<!\d)0\d{1,2}[ -]\d{3,4}[ -]?\d{4}(?!\d)"  # 02-28943447
     )
     return re.sub(phone, "[phone]", text)
+
+
+def redact(text):
+    return redact_contacts(re.sub(r"https?://\S+", "[連結]", text, flags=re.IGNORECASE))
+
+
+def check_public(text):
+    """Stop before the first push, even if the reviewer is disabled or unavailable."""
+    if redact_contacts(text) != text or any(host in text.lower() for host in CLOUD_HOSTS):
+        raise ValueError("文章或 PR 含聯絡資訊或雲端素材網址，請人工確認")
 
 
 def write_pr_body(inbox, mail, meta, result, path, date, warnings, image_count):
@@ -459,6 +467,10 @@ def process(inbox, llm_output=None):
     if len(images) > MAX_THUMBS:
         warnings.append(f"圖片超過 {MAX_THUMBS} 張，後面的圖片沒有附縮圖給 AI 判斷位置")
     write_pr_body(inbox, mail, meta, result, path, date, warnings, image_count)
+    if not result["title"].strip() or re.search(r"[\r\n]", result["title"]):
+        raise ValueError("新聞稿標題必須為單行")
+    check_public(path.read_text(encoding="utf-8"))
+    check_public((inbox / "pr_body.md").read_text(encoding="utf-8"))
     return {
         "status": "created",
         "title": result["title"],
@@ -492,7 +504,7 @@ def main():
     # Actions logs of a public repo are public: print the status only, never links or the subject
     print(f"status: {result['status']}")
     if result["status"] == "error":
-        print(redact(result["error"]))
+        print("轉換未完成，請檢查私人收件匣中的 result.json。")
 
     if args.github_output:
         with open(args.github_output, "a", encoding="utf-8") as out:
