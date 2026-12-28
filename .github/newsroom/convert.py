@@ -22,6 +22,7 @@ import base64
 import email
 import io
 import json
+import os
 import re
 import sys
 import urllib.parse
@@ -43,7 +44,7 @@ IMG_DIR = ROOT / "assets" / "img" / "newsroom"
 IMG_URL = "/assets/img/newsroom"
 
 TAIPEI = timezone(timedelta(hours=8))
-MODEL = "claude-opus-5-5"
+MODEL = os.getenv("ANTHROPIC_MODEL", "").strip() or "claude-opus-5-6"
 MAX_IMAGE_EDGE = 1920
 MIN_IMAGE_EDGE = 300  # smaller images are logos, icons or tracking pixels
 THUMB_EDGE = 768
