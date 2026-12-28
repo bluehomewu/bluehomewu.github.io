@@ -73,6 +73,11 @@ jobs:
       - name: Install dependencies
         run: pip install -r .github/newsroom/requirements.txt
 
+      - name: Prepare press branch
+        env:
+          BRANCH: ${{ steps.msg.outputs.branch }}
+        run: bash .github/newsroom/prepare-branch.sh "$BRANCH"
+
       - name: Convert email
         id: convert
         env:
@@ -86,13 +91,10 @@ jobs:
           BRANCH: ${{ steps.msg.outputs.branch }}
           TITLE: ${{ steps.convert.outputs.title }}
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -q -b "$BRANCH"
           # only the generated post and images; newsroom-inbox/ is git-ignored and never committed
           git add _newsroom assets/img/newsroom
           git commit -q -m "NewsRoom: Add $TITLE"
-          git push -q --force origin "$BRANCH"
+          git push -q origin "$BRANCH"
 
       - name: Open pull request
         id: pr
