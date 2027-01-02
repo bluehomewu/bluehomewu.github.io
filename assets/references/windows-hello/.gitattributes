@@ -1,0 +1,2 @@
+# Preserve the Windows line endings in the published download.
+Windows-Hello-PIN-fix.bat -text whitespace=cr-at-eol
